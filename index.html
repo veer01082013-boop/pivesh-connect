@@ -46,8 +46,24 @@
       <h2>Enter your<br>verification code</h2>
       <p class="muted">A real OTP service will be connected in the next development stage.</p>
       <div class="otp-preview"><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span></div>
-      <p class="prototype-note">SMS verification is not active in this preview.</p>
-      <button class="primary-button" id="backToPhone">Back to phone number</button>
+      <p class="prototype-note">SMS verification is not active in this preview. This button only lets you preview the next screen.</p>
+      <button class="primary-button" id="previewProfile">Preview profile setup <span>→</span></button>
+      <button class="text-button" id="backToPhone">Back to phone number</button>
+    </section>
+
+    <section class="profile-screen hidden" id="profileScreen">
+      <button class="back-button" data-back="otpScreen" aria-label="Go back">←</button>
+      <div class="mini-brand">P<span>·</span>C</div>
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2>Create your<br>profile</h2>
+      <p class="muted">Choose how people will see you on PiVeSh Connect.</p>
+      <div class="profile-avatar" aria-hidden="true">+</div>
+      <label class="field-label" for="displayName">Your name</label>
+      <input class="profile-input" id="displayName" maxlength="30" placeholder="Enter your name">
+      <label class="field-label" for="aboutText">About</label>
+      <textarea class="profile-input about-input" id="aboutText" maxlength="80" placeholder="A little about you (optional)"></textarea>
+      <p class="prototype-note">Profile preview only. Your details are not being saved to an account yet.</p>
+      <button class="primary-button" id="previewChats">Preview chats <span>→</span></button>
     </section>
 
     <section class="chat-screen hidden" id="chatScreen">
@@ -69,7 +85,7 @@
         </article>
         <div class="demo-label">SAMPLE CONVERSATIONS · PREVIEW ONLY</div>
       </div>
-      <div class="bottom-note">Real accounts and live messages will be added after backend setup.</div>
+      <div class="bottom-note">SAMPLE PREVIEW · No real accounts or live messages yet.</div>
     </section>
   </main>
   <script src="./app.js"></script>
