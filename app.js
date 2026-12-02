@@ -14,11 +14,48 @@ document.getElementById("newChat").addEventListener("click",()=>alert("Contact s
 document.getElementById("updatesTab").addEventListener("click",()=>alert("Updates and stories are planned for a later stage."));
 document.getElementById("profileTab").addEventListener("click",()=>showScreen("profileScreen"));
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-// PiVeSh AI interface preview. Replies below are sample simulations, not a live AI model.
+
+// PiVeSh AI preview. This version stores the demo conversation on this device only.
+// Replies are simulated until a secure, authenticated AI backend is configured.
 const aiHistory=document.getElementById("aiHistory");
-function addAIMessage(text,kind){const m=document.createElement("div");m.className="ai-message "+kind;m.textContent=text;aiHistory.appendChild(m);aiHistory.scrollTop=aiHistory.scrollHeight;}
-function sampleAIReply(prompt){const q=prompt.toLowerCase();if(q.includes("translate"))return "I can help translate between languages. Live translation will be available when the AI service is connected.";if(q.includes("idea")||q.includes("project"))return "Here is a starting idea: create a simple model, explain how it works, and add 3 interesting facts. A live PiVeSh AI will generate ideas tailored to your prompt.";if(q.includes("photosynthesis"))return "Photosynthesis is how green plants make their own food using sunlight, water and carbon dioxide. They release oxygen during this process. This is a sample answer; live AI responses are not connected yet.";return "Thanks for your question! The PiVeSh AI chat screen is ready for integration. A real AI model and secure backend still need to be connected before I can answer freely."}
+const AI_STORAGE_KEY="pivesh-connect-ai-demo-v1";
+function addAIMessage(text,kind,save=true){
+  const m=document.createElement("div");m.className="ai-message "+kind;m.textContent=text;aiHistory.appendChild(m);
+  if(save)saveAIHistory();aiHistory.scrollTop=aiHistory.scrollHeight;
+}
+function saveAIHistory(){
+  try{
+    const items=[...aiHistory.querySelectorAll(".ai-message")].map(m=>({text:m.textContent,kind:m.classList.contains("user")?"user":"assistant"}));
+    localStorage.setItem(AI_STORAGE_KEY,JSON.stringify(items.slice(-60)));
+  }catch(_){}
+}
+function restoreAIHistory(){
+  try{
+    const items=JSON.parse(localStorage.getItem(AI_STORAGE_KEY)||"[]");
+    if(!Array.isArray(items))return;
+    items.slice(-60).forEach(item=>{if(typeof item.text==="string"&&["user","assistant"].includes(item.kind))addAIMessage(item.text,item.kind,false);});
+  }catch(_){}
+}
+function sampleAIReply(prompt){
+  const q=prompt.toLowerCase();
+  if(/^(hi|hello|hey|good morning|good evening)\b/.test(q))return "Hello! 👋 I'm PiVeSh AI. What would you like to explore today?";
+  if(q.includes("photosynthesis"))return "Photosynthesis is the process by which green plants make their food. They use sunlight, water and carbon dioxide, and release oxygen. 🌱";
+  if(q.includes("translate")){
+    if(q.includes("hello")&&q.includes("hindi"))return "“Hello, how are you?” in Hindi is: “नमस्ते, आप कैसे हैं?”";
+    return "Tell me the text and the language you want it translated into. I can demonstrate a few sample translations in this preview.";
+  }
+  if(q.includes("2+2")||q.includes("2 + 2"))return "2 + 2 = 4.";
+  if(q.includes("idea")||q.includes("project"))return "Here are three starter ideas:\n1. A working water-filter model\n2. A solar-powered mini house\n3. A model showing the water cycle\n\nTell me your subject and I can help you develop one.";
+  if(q.includes("write")||q.includes("message"))return "I can help draft a message. Tell me who it is for and the tone you want—friendly, formal or short.";
+  return "Thanks for asking! This is still PiVeSh AI's demonstration mode, so I can't generate a full answer yet. The secure AI model connection is the next backend stage.";
+}
+restoreAIHistory();
 document.getElementById("openPiVeShAI").addEventListener("click",()=>showScreen("aiScreen"));
 document.getElementById("backFromAI").addEventListener("click",()=>showScreen("chatScreen"));
 document.querySelectorAll("[data-ai-prompt]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("aiInput").value=b.dataset.aiPrompt;document.getElementById("aiForm").requestSubmit();}));
-document.getElementById("aiForm").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("aiInput"),v=i.value.trim();if(!v)return;addAIMessage(v,"user");i.value="";addAIMessage(sampleAIReply(v),"assistant");});
+document.getElementById("aiForm").addEventListener("submit",e=>{
+  e.preventDefault();const i=document.getElementById("aiInput"),v=i.value.trim();if(!v)return;
+  addAIMessage(v,"user");i.value="";
+  const send=document.querySelector("#aiForm button");send.disabled=true;send.textContent="…";
+  window.setTimeout(()=>{addAIMessage(sampleAIReply(v),"assistant");send.disabled=false;send.textContent="➤";i.focus();},350);
+});
