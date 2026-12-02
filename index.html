@@ -94,6 +94,7 @@
     <section class="conversation-screen hidden" id="conversationScreen">
       <header class="conversation-header"><button class="back-button" id="backToChats">←</button><div class="avatar" id="conversationAvatar">M</div><div class="conversation-person"><strong id="conversationName">Maya</strong><span>Sample conversation</span></div></header>
       <div class="message-history" id="messageHistory"><p class="day-divider">TODAY</p><div class="message received">Hey! Are we still meeting today?<time>10:42</time></div><div class="message sent">Yes! See you soon.<time>10:44 ✓✓</time></div></div>
+      <div class="quick-reply-wrap"><button class="quick-reply-button" id="quickAIReply" type="button">✦ Draft reply with PiVeSh AI</button><p class="quick-reply-hint">AI prepares a suggestion. Review it before sending.</p><div class="quick-reply-panel hidden" id="quickReplyPanel"><label for="quickReplyDraft">Suggested reply</label><textarea id="quickReplyDraft" maxlength="500" rows="3"></textarea><div class="quick-reply-actions"><button type="button" id="regenerateAIReply">Try another</button><button type="button" id="useAIReply">Use this reply</button></div></div></div>
       <form class="message-composer" id="messageForm"><input id="messageInput" maxlength="500" autocomplete="off" placeholder="Write a message…" aria-label="Write a message"><button type="submit" aria-label="Send message">➤</button></form>
       <p class="conversation-disclaimer">Local demo only · Messages are not sent to another person.</p>
     </section>
