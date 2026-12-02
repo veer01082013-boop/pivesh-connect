@@ -74,12 +74,22 @@
       <div class="search-box"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations"></div>
       <nav class="tabs" aria-label="Main navigation"><button class="active">Chats</button><button id="updatesTab">Updates</button><button id="profileTab">You</button></nav>
       <div class="chat-list" id="chatList">
+        <button class="chat-item ai-entry" id="openPiVeShAI"><div class="ai-avatar">✦</div><div class="chat-copy"><div class="chat-line"><strong>PiVeSh AI</strong><span class="ai-tag">AI ASSISTANT</span></div><p>Ask anything. Get ideas and help.</p></div><span class="ai-arrow">→</span></button>
         <button class="chat-item chat-open" data-person="Maya" data-message="Hey! Are we still meeting today?" data-search="maya hey are we still meeting today"><div class="avatar avatar-maya">M</div><div class="chat-copy"><div class="chat-line"><strong>Maya</strong><time>10:42</time></div><p>Hey! Are we still meeting today?</p></div><span class="unread">2</span></button>
         <button class="chat-item chat-open" data-person="Family Group" data-message="A photo from Sunday" data-search="family group photo sunday"><div class="avatar avatar-family">F</div><div class="chat-copy"><div class="chat-line"><strong>Family Group</strong><time>Yesterday</time></div><p>📷 A photo from Sunday</p></div></button>
         <button class="chat-item chat-open" data-person="Arjun" data-message="Voice message" data-search="arjun voice message"><div class="avatar avatar-arjun">A</div><div class="chat-copy"><div class="chat-line"><strong>Arjun</strong><time>Mon</time></div><p>🎤 Voice message</p></div></button>
         <div class="demo-label">SAMPLE CONVERSATIONS · PREVIEW ONLY</div>
       </div>
       <div class="bottom-note">SAMPLE PREVIEW · No real accounts or live messages yet.</div>
+    </section>
+
+    <section class="ai-screen hidden" id="aiScreen">
+      <header class="ai-header"><button class="back-button" id="backFromAI" aria-label="Back to chats">←</button><div class="ai-avatar large">✦</div><div><strong>PiVeSh AI</strong><span>Your smart assistant</span></div><span class="ai-online">●</span></header>
+      <div class="ai-intro"><div class="ai-orb">✦</div><h2>How can I help?</h2><p>Ask questions, explore ideas, write, or translate.</p></div>
+      <div class="ai-prompts"><button data-ai-prompt="Explain photosynthesis in simple words">Explain a topic</button><button data-ai-prompt="Give me creative ideas for a school project">Get ideas</button><button data-ai-prompt="Translate hello, how are you into Hindi">Translate</button></div>
+      <div class="ai-history" id="aiHistory" aria-live="polite"><div class="ai-message assistant">Hello! I'm PiVeSh AI. What would you like help with?</div></div>
+      <form class="ai-composer" id="aiForm"><input id="aiInput" maxlength="1000" placeholder="Message PiVeSh AI…" autocomplete="off" aria-label="Message PiVeSh AI"><button type="submit" aria-label="Send to PiVeSh AI">➤</button></form>
+      <p class="ai-disclaimer">Preview only · AI answers are simulated. A secure AI service is not connected yet.</p>
     </section>
     <section class="conversation-screen hidden" id="conversationScreen">
       <header class="conversation-header"><button class="back-button" id="backToChats">←</button><div class="avatar" id="conversationAvatar">M</div><div class="conversation-person"><strong id="conversationName">Maya</strong><span>Sample conversation</span></div></header>
