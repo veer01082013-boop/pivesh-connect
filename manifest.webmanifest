@@ -1,0 +1,9 @@
+{
+  "name": "PiVeSh Connect",
+  "short_name": "Connect",
+  "description": "Your people. Your conversations. Your connection.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#123d32"
+}
