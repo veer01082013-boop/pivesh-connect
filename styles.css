@@ -6,7 +6,7 @@
 
 /* PiVeSh AI quick-reply draft controls */
 .quick-reply-wrap{padding:10px 13px 8px;background:#f8fbf8;border-top:1px solid #e8eee8}
-.quick-reply-button{width:100%;border:1px solid #cfe5d5;background:#eaf6ed;color:#205d3d;border-radius:13px;padding:11px 13px;font:700 12px inherit;cursor:pointer;text-align:left}
+.quick-reply-button{width:100%;border:1px solid #cfe5d5;background:#eaf6ed;color:#205d3d;border-radius:13px;padding:11px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;text-align:left}
 .quick-reply-hint{font-size:9px;color:#87958b;margin:5px 3px 0}
 .quick-reply-panel{margin-top:9px;padding:11px;background:white;border:1px solid #dce9de;border-radius:13px}
 .quick-reply-panel label{display:block;font-size:11px;font-weight:800;color:#315a40;margin-bottom:7px}
