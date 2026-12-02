@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="PiVeSh Connect — your people, your conversations, your connection.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PiVeSh Connect</title>
+</head>
+<body>
+  <main class="app-frame">
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="brand-mark">P<span>·</span>C</div>
+      <p class="eyebrow">WELCOME TO</p>
+      <h1>PiVeSh <span>Connect</span></h1>
+      <p class="tagline">Your people. Your conversations.<br>Your connection.</p>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="chat-bubble bubble-a">Hey! 👋</div>
+        <div class="chat-bubble bubble-b">Good to hear from you.</div>
+        <div class="chat-core"><span>PC</span></div>
+      </div>
+      <button class="primary-button" id="getStarted">Get started <span>→</span></button>
+      <p class="fine-print">A new way to stay close.</p>
+    </section>
+
+    <section class="phone-screen hidden" id="phoneScreen">
+      <button class="back-button" data-back="welcomeScreen" aria-label="Go back">←</button>
+      <div class="mini-brand">P<span>·</span>C</div>
+      <p class="eyebrow">LET'S GET YOU CONNECTED</p>
+      <h2>Enter your<br>phone number</h2>
+      <p class="muted">We'll use this number to set up your account.</p>
+      <label class="field-label" for="phoneNumber">Phone number</label>
+      <div class="phone-field"><span>🇮🇳 +91</span><input id="phoneNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number"></div>
+      <p class="field-error" id="phoneError" role="alert"></p>
+      <button class="primary-button" id="continuePhone">Continue <span>→</span></button>
+      <p class="fine-print">Prototype preview: no SMS will be sent yet.</p>
+    </section>
+
+    <section class="otp-screen hidden" id="otpScreen">
+      <button class="back-button" data-back="phoneScreen" aria-label="Go back">←</button>
+      <div class="mini-brand">P<span>·</span>C</div>
+      <p class="eyebrow">PHONE VERIFICATION</p>
+      <h2>Enter your<br>verification code</h2>
+      <p class="muted">A real OTP service will be connected in the next development stage.</p>
+      <div class="otp-preview"><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span></div>
+      <p class="prototype-note">SMS verification is not active in this preview.</p>
+      <button class="primary-button" id="backToPhone">Back to phone number</button>
+    </section>
+
+    <section class="chat-screen hidden" id="chatScreen">
+      <header class="chat-header">
+        <div><div class="mini-brand small">P<span>·</span>C</div><div><h2>Connect</h2><p>Your conversations</p></div></div>
+        <button class="icon-button" aria-label="New chat" id="newChat">＋</button>
+      </header>
+      <div class="search-box"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations"></div>
+      <nav class="tabs" aria-label="Main navigation"><button class="active">Chats</button><button id="updatesTab">Updates</button><button id="profileTab">You</button></nav>
+      <div class="chat-list" id="chatList">
+        <article class="chat-item" data-search="maya hey are we still meeting today">
+          <div class="avatar avatar-maya">M</div><div class="chat-copy"><div class="chat-line"><strong>Maya</strong><time>10:42</time></div><p>Hey! Are we still meeting today?</p></div><span class="unread">2</span>
+        </article>
+        <article class="chat-item" data-search="family group photo sunday">
+          <div class="avatar avatar-family">F</div><div class="chat-copy"><div class="chat-line"><strong>Family Group</strong><time>Yesterday</time></div><p>📷 A photo from Sunday</p></div>
+        </article>
+        <article class="chat-item" data-search="arjun voice message">
+          <div class="avatar avatar-arjun">A</div><div class="chat-copy"><div class="chat-line"><strong>Arjun</strong><time>Mon</time></div><p>🎤 Voice message</p></div>
+        </article>
+        <div class="demo-label">SAMPLE CONVERSATIONS · PREVIEW ONLY</div>
+      </div>
+      <div class="bottom-note">Real accounts and live messages will be added after backend setup.</div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
