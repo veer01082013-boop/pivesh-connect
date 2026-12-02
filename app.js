@@ -1,4 +1,4 @@
-const screens=["welcomeScreen","phoneScreen","otpScreen","profileScreen","chatScreen","conversationScreen"];
+const screens=["welcomeScreen","phoneScreen","otpScreen","profileScreen","chatScreen","conversationScreen","aiScreen"];
 function showScreen(id){screens.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));}
 document.getElementById("getStarted").addEventListener("click",()=>showScreen("phoneScreen"));
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.back)));
@@ -14,3 +14,11 @@ document.getElementById("newChat").addEventListener("click",()=>alert("Contact s
 document.getElementById("updatesTab").addEventListener("click",()=>alert("Updates and stories are planned for a later stage."));
 document.getElementById("profileTab").addEventListener("click",()=>showScreen("profileScreen"));
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+// PiVeSh AI interface preview. Replies below are sample simulations, not a live AI model.
+const aiHistory=document.getElementById("aiHistory");
+function addAIMessage(text,kind){const m=document.createElement("div");m.className="ai-message "+kind;m.textContent=text;aiHistory.appendChild(m);aiHistory.scrollTop=aiHistory.scrollHeight;}
+function sampleAIReply(prompt){const q=prompt.toLowerCase();if(q.includes("translate"))return "I can help translate between languages. Live translation will be available when the AI service is connected.";if(q.includes("idea")||q.includes("project"))return "Here is a starting idea: create a simple model, explain how it works, and add 3 interesting facts. A live PiVeSh AI will generate ideas tailored to your prompt.";if(q.includes("photosynthesis"))return "Photosynthesis is how green plants make their own food using sunlight, water and carbon dioxide. They release oxygen during this process. This is a sample answer; live AI responses are not connected yet.";return "Thanks for your question! The PiVeSh AI chat screen is ready for integration. A real AI model and secure backend still need to be connected before I can answer freely."}
+document.getElementById("openPiVeShAI").addEventListener("click",()=>showScreen("aiScreen"));
+document.getElementById("backFromAI").addEventListener("click",()=>showScreen("chatScreen"));
+document.querySelectorAll("[data-ai-prompt]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("aiInput").value=b.dataset.aiPrompt;document.getElementById("aiForm").requestSubmit();}));
+document.getElementById("aiForm").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("aiInput"),v=i.value.trim();if(!v)return;addAIMessage(v,"user");i.value="";addAIMessage(sampleAIReply(v),"assistant");});
