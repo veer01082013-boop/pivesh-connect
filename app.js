@@ -59,3 +59,38 @@ document.getElementById("aiForm").addEventListener("submit",e=>{
   const send=document.querySelector("#aiForm button");send.disabled=true;send.textContent="…";
   window.setTimeout(()=>{addAIMessage(sampleAIReply(v),"assistant");send.disabled=false;send.textContent="➤";i.focus();},350);
 });
+
+
+// PiVeSh AI quick-reply: creates an editable suggestion; it never auto-sends.
+function makeQuickReply(incoming,attempt=0){
+  const t=(incoming||"").toLowerCase();
+  const variants=[
+    ["are we still meeting","Yes, we are! What time works best for you?","Yes, absolutely. Let me know the time."],
+    ["where are you","I'm on my way. I'll update you soon.","Just a moment, I'll let you know shortly."],
+    ["how are you","I'm good, thanks for asking! How about you?","Doing well! Hope you're doing good too."],
+    ["thank","You're welcome! 😊","No problem at all!"],
+    ["sorry","It's okay, don't worry about it.","No worries. It's all good."],
+    ["call","I can't talk right now. Can I call you a little later?","I'm a bit busy at the moment. I'll call you when I'm free."]
+  ];
+  const match=variants.find(v=>t.includes(v[0]));
+  if(match)return match[1+(attempt%2)];
+  if(t.includes("?"))return attempt%2===0?"Let me check and get back to you in a little while.":"I'll think about it and let you know soon.";
+  return attempt%2===0?"Got your message! I'm a little busy right now, but I'll reply properly soon.":"Thanks for messaging! Give me a little time and I'll get back to you.";
+}
+let quickReplyAttempt=0;
+function prepareQuickReply(){
+  const incoming=[...document.querySelectorAll("#messageHistory .message.received")].pop();
+  const source=incoming?incoming.childNodes[0].textContent.trim():"";
+  document.getElementById("quickReplyDraft").value=makeQuickReply(source,quickReplyAttempt++);
+  document.getElementById("quickReplyPanel").classList.remove("hidden");
+}
+document.getElementById("quickAIReply").addEventListener("click",prepareQuickReply);
+document.getElementById("regenerateAIReply").addEventListener("click",prepareQuickReply);
+document.getElementById("useAIReply").addEventListener("click",()=>{
+  const draft=document.getElementById("quickReplyDraft").value.trim();
+  if(!draft)return;
+  const input=document.getElementById("messageInput");
+  input.value=draft;
+  input.focus();
+  document.getElementById("quickReplyPanel").classList.add("hidden");
+});
