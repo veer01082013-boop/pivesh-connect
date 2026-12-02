@@ -1,28 +1,16 @@
-const screens=["welcomeScreen","phoneScreen","otpScreen","profileScreen","chatScreen"];
-function showScreen(id){screens.forEach(screen=>document.getElementById(screen).classList.toggle("hidden",screen!==id));}
+const screens=["welcomeScreen","phoneScreen","otpScreen","profileScreen","chatScreen","conversationScreen"];
+function showScreen(id){screens.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));}
 document.getElementById("getStarted").addEventListener("click",()=>showScreen("phoneScreen"));
-document.querySelectorAll("[data-back]").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.back)));
-document.getElementById("continuePhone").addEventListener("click",()=>{
-  const phone=document.getElementById("phoneNumber").value.replace(/\D/g,"");
-  const error=document.getElementById("phoneError");
-  if(!/^[6-9]\d{9}$/.test(phone)){error.textContent="Enter a valid 10-digit Indian mobile number.";return;}
-  error.textContent="";
-  showScreen("otpScreen");
-});
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.back)));
+document.getElementById("continuePhone").addEventListener("click",()=>{const n=document.getElementById("phoneNumber").value.replace(/\D/g,"");const e=document.getElementById("phoneError");if(!/^[6-9]\d{9}$/.test(n)){e.textContent="Enter a valid 10-digit Indian mobile number.";return;}e.textContent="";showScreen("otpScreen");});
 document.getElementById("backToPhone").addEventListener("click",()=>showScreen("phoneScreen"));
 document.getElementById("previewProfile").addEventListener("click",()=>showScreen("profileScreen"));
-document.getElementById("previewChats").addEventListener("click",()=>{
-  const name=document.getElementById("displayName").value.trim();
-  if(!name){document.getElementById("displayName").focus();document.getElementById("displayName").setCustomValidity("Please enter a display name.");document.getElementById("displayName").reportValidity();return;}
-  document.getElementById("displayName").setCustomValidity("");
-  document.querySelector(".chat-header h2").textContent="Hello, "+name;
-  showScreen("chatScreen");
-});
-document.getElementById("chatSearch").addEventListener("input",event=>{
-  const term=event.target.value.toLowerCase();
-  document.querySelectorAll(".chat-item").forEach(item=>item.classList.toggle("hidden",!item.dataset.search.includes(term)));
-});
-document.getElementById("newChat").addEventListener("click",()=>alert("Contact search will be added when user accounts are connected."));
+document.getElementById("previewChats").addEventListener("click",()=>{const n=document.getElementById("displayName").value.trim();if(!n){document.getElementById("displayName").setCustomValidity("Please enter a display name.");document.getElementById("displayName").reportValidity();return;}document.getElementById("displayName").setCustomValidity("");document.querySelector(".chat-header h2").textContent="Hello, "+n;showScreen("chatScreen");});
+document.getElementById("chatSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll(".chat-open").forEach(x=>x.classList.toggle("hidden",!x.dataset.search.includes(q)));});
+document.querySelectorAll(".chat-open").forEach(x=>x.addEventListener("click",()=>{document.getElementById("conversationName").textContent=x.dataset.person;document.getElementById("conversationAvatar").textContent=x.dataset.person[0];const h=document.getElementById("messageHistory");h.innerHTML="";const d=document.createElement("p");d.className="day-divider";d.textContent="TODAY";h.appendChild(d);const m=document.createElement("div");m.className="message received";m.textContent=x.dataset.message;h.appendChild(m);showScreen("conversationScreen");}));
+document.getElementById("backToChats").addEventListener("click",()=>showScreen("chatScreen"));
+document.getElementById("messageForm").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("messageInput"),v=i.value.trim();if(!v)return;const m=document.createElement("div");m.className="message sent";m.textContent=v;const t=document.createElement("time");t.textContent="Now ✓";m.appendChild(t);document.getElementById("messageHistory").appendChild(m);i.value="";document.getElementById("messageHistory").scrollTop=999999;});
+document.getElementById("newChat").addEventListener("click",()=>alert("Contact search will be added with real accounts."));
 document.getElementById("updatesTab").addEventListener("click",()=>alert("Updates and stories are planned for a later stage."));
 document.getElementById("profileTab").addEventListener("click",()=>showScreen("profileScreen"));
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
